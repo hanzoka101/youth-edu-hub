@@ -1,0 +1,26 @@
+{
+  "name": "လူငယ်ပညာရေး လမ်းညွှန်",
+  "short_name": "ပညာရေးလမ်းညွှန်",
+  "description": "အသက် ၁၈–၄၀ လူငယ်များအတွက် မြန်မာလို အကျဉ်းချုပ် ပညာရေး၊ သုတေသန၊ သတင်း၊ အလုပ်အကိုင်နှင့် အခမဲ့ သင်ယူစရာများ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "lang": "my",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "id": 101,
+    "category": "resources",
+    "title": "Microsoft Office (Word, Excel, PowerPoint) အခမဲ့ သင်ခန်းစာများ — GCFGlobal",
+    "date": "အခမဲ့ ရင်းမြစ် • စတင်လေ့လာသူအတွက်",
+    "readTime": "အခမဲ့",
+    "excerpt": "ဈေးကြီးတဲ့ Office သင်တန်း မတက်နိုင်သူတွေအတွက် Word, Excel, PowerPoint တို့ကို အခြေခံကနေ အခမဲ့ လေ့လာနိုင်ပါတယ်။",
+    "summary": "GCFGlobal သည် အကျိုးအမြတ်မယူသော ပညာရေးအဖွဲ့အစည်းတစ်ခု ဖြစ်ပြီး Microsoft Word, Excel, PowerPoint နှင့် Access အသုံးပြုနည်းများကို အဆင့်ဆင့် အခမဲ့ ရှင်းပြပေးထားပါသည်။",
+    "points": [
+      "Word စာစီစာရိုက်ခြင်း၊ ဇယားဆွဲခြင်းနှင့် CV ပုံစံ ပြုလုပ်နည်း",
+      "Excel အခြေခံ ဖော်မြူလာများနှင့် စာရင်းဇယား စီမံနည်း",
+      "PowerPoint Presentation ပြင်ဆင်နည်းများ"
+    ],
+    "refSource": "GCFGlobal (Non-profit) ၏ တရားဝင် Office သင်ခန်းစာ စာမျက်နှာ",
+    "refLabel": "GCFGlobal Office သင်ခန်းစာ ဖွင့်မည် ↗",
+    "refUrl": "https://edu.gcfglobal.org/en/topics/office/"
+  }
+]

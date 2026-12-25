@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>လူငယ်ပညာရေး လမ်းညွှန် (Step 3)</title>
+  <style>
+    /* ===== ၁။ အရောင်နှင့် စာလုံး အခြေခံ သတ်မှတ်ချက်များ (Light & Dark Theme) ===== */
+    :root {
+      --bg: #f1f5f9;
+      --shell-bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f0fdfa;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --notice-bg: #fffbeb;
+      --notice-border: #fde68a;
+      --notice-text: #92400e;
+      --ref-bg: #f8fafc;
+      --ref-btn-bg: #e0f2fe;
+      --ref-btn-text: #0369a1;
+      --ref-btn-border: #bae6fd;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --badge-research-bg: #dbeafe;
+      --badge-research-text: #1d4ed8;
+      --badge-news-bg: #fef3c7;
+      --badge-news-text: #b45309;
+      --badge-analysis-bg: #ede9fe;
+      --badge-analysis-text: #6d28d9;
+      --badge-jobs-bg: #dcfce7;
+      --badge-jobs-text: #15803d;
+      --badge-resources-bg: #fce7f3;
+      --badge-resources-text: #be185d;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --reader-font-size: 15px;
+    }
+
+    body.dark {
+      --bg: #020617;
+      --shell-bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #134e4a;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --notice-bg: #451a03;
+      --notice-border: #92400e;
+      --notice-text: #fde68a;
+      --ref-bg: #0f172a;
+      --ref-btn-bg: #0c4a6e;
+      --ref-btn-text: #bae6fd;
+      --ref-btn-border: #0369a1;
+      --danger-soft: #450a0a;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", "Myanmar Text", "Padauk", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: var(--reader-font-size);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* ===== ၂။ Android ဖုန်းမျက်နှာပြင်ပုံစံ ဘောင် (App Shell) ===== */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--shell-bg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 32px rgba(15, 23, 42, 0.1);
+      position: relative;
+    }
+
+    /* ===== ၃။ ထိပ်ပိုင်း ခေါင်းစဉ်နှင့် လုပ်ဆောင်ချက်ခလုတ်များ ===== */
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 15px 16px 13px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-title {
+      font-size: 18.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .app-subtitle {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .tool-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .search-wrap {
+      margin-top: 11px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 36px 9px 14px;
+      border-radius: 12px;
+      outline: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show {
+      display: flex;
+    }
+
+    /* ===== ၄။ ကဏ္ဍရွေးချယ်သည့် ခလုတ်တန်း (Category Tabs) ===== */
+    .category-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .category-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    /* ===== ၅။ အဓိက အကြောင်းအရာ ဧရိယာ ===== */
+    .main-content {
+      flex: 1;
+      padding: 14px 14px 92px;
+    }
+
+    .notice-banner {
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      color: var(--notice-text);
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .section-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-research  { background: var(--badge-research-bg);  color: var(--badge-research-text); }
+    .badge-news      { background: var(--badge-news-bg);      color: var(--badge-news-text); }
+    .badge-analysis  { background: var(--badge-analysis-bg);  color: var(--badge-analysis-text); }
+    .badge-jobs      { background: var(--badge-jobs-bg);      color: var(--badge-jobs-text); }
+    .badge-resources { background: var(--badge-resources-bg); color: var(--badge-resources-text); }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--shell-bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bookmark-btn.saved {
+      background: #fef9c3;
+      border-color: #facc15;
+      color: #854d0e;
+    }
+
+    .card-date {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.03em;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .card-excerpt {
+      font-size: 0.9em;
+      color: var(--text-muted);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ref-tag {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .read-link {
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .custom-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ===== ၆။ စီမံခန့်ခွဲမှု / အသစ်ထည့်သွင်းရန် (Manage View) ===== */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-card h2 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .panel-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--shell-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: #0f766e;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #115e59;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      min-width: 130px;
+      border: 1px solid var(--border);
+      background: var(--shell-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger-sm {
+      border: 1px solid #fecaca;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .custom-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+
+    .custom-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .about-list {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .about-list li {
+      margin-bottom: 6px;
+    }
+
+    /* ===== ၇။ အောက်ခြေ လမ်းညွှန်ဘား (Bottom Navigation) ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 25;
+      padding: 6px 6px 10px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .nav-icon {
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .saved-count-pill {
+      position: absolute;
+      top: 2px;
+      right: 18%;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* ===== ၈။ အကျဉ်းချုပ်နှင့် Reference Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 89vh;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0.7; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 13px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-close-icon {
+      border: 1px solid var(--border);
+      background: var(--shell-bg);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      line-height: 1.8;
+    }
+
+    .modal-title {
+      font-size: 1.18em;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .modal-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 14px;
+      font-size: 0.95em;
+    }
+
+    .summary-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .key-points {
+      padding-left: 18px;
+      margin-bottom: 16px;
+      font-size: 0.95em;
+    }
+
+    .key-points li {
+      margin-bottom: 7px;
+    }
+
+    .ref-box {
+      background: var(--ref-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .ref-box-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .ref-source-text {
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .ref-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background: var(--ref-btn-bg);
+      color: var(--ref-btn-text);
+      border: 1px solid var(--ref-btn-border);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
+    .ref-sample-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      padding: 12px 16px 15px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+
+    .sync-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .sync-refresh-btn {
+      border: 1px solid var(--border);
+      background: var(--shell-bg);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sync-refresh-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ထိပ်ပိုင်း ခေါင်းစဉ်နှင့် Accessibility ခလုတ်များ -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1 class="app-title">လူငယ်ပညာရေး လမ်းညွှန်</h1>
+          <p class="app-subtitle">အသက် ၁၈–၄၀ လူငယ်များအတွက် မြန်မာလို အကျဉ်းချုပ်</p>
+        </div>
+        <div class="header-tools">
+          <button type="button" id="fontDownBtn" class="tool-btn" aria-label="စာလုံးသေးမည်">A-</button>
+          <button type="button" id="fontUpBtn" class="tool-btn" aria-label="စာလုံးကြီးမည်">A+</button>
+          <button type="button" id="themeBtn" class="tool-btn" aria-label="အလင်းအမှောင် ပြောင်းမည်">🌙</button>
+        </div>
+      </div>
+
+      <div id="searchWrap" class="search-wrap">
+        <input
+          id="searchInput"
+          type="search"
+          class="search-input"
+          placeholder="ရှာဖွေရန် (ဥပမာ - Excel, ကွန်ပျူတာ, AI, အလုပ်...)"
+          aria-label="ဆောင်းပါးများ ရှာဖွေရန်"
+        />
+        <button type="button" id="searchClear" class="search-clear" aria-label="ရှာဖွေမှု ရှင်းလင်းမည်">✕</button>
+      </div>
+    </header>
+
+    <!-- ကဏ္ဍ ရွေးချယ်သည့် တန်း -->
+    <nav id="categoryBar" class="category-bar" aria-label="ကဏ္ဍများ">
+      <button type="button" class="cat-btn active" data-category="all">အားလုံး</button>
+      <button type="button" class="cat-btn" data-category="resources">အခမဲ့သင်ယူရန်</button>
+      <button type="button" class="cat-btn" data-category="research">သုတေသန</button>
+      <button type="button" class="cat-btn" data-category="news">နိုင်ငံတကာသတင်း</button>
+      <button type="button" class="cat-btn" data-category="analysis">သုံးသပ်ချက်</button>
+      <button type="button" class="cat-btn" data-category="jobs">အလုပ်အကိုင်</button>
+    </nav>
+
+    <!-- ပင်မ မျက်နှာပြင် -->
+    <main class="main-content">
+      <section id="feedView">
+        <div id="noticeBanner" class="notice-banner">
+          <strong>Step 3 အဆင့်မြှင့်တင်မှု —</strong> <strong>+ ထည့်သွင်း</strong> တက်ဘ်ကနေ ကုဒ်မပြင်ဘဲ ဆောင်းပါးအသစ် ထည့်နိုင်သလို၊ GitHub Pages မှာ တင်ဖို့ <strong>data.json</strong> ဖိုင်ကိုလည်း တိုက်ရိုက် ထုတ်ယူ (Export) နိုင်ပါပြီ။
+        </div>
+
+        <div id="syncStatusBar" class="sync-status-bar">
+          <span id="syncStatusText">စက်ထဲရှိ ဒေတာကို ပြသနေပါသည်</span>
+          <button type="button" id="refreshFeedBtn" class="sync-refresh-btn">🔄 စစ်ဆေးမည်</button>
+        </div>
+
+        <div class="section-meta">
+          <span id="sectionLabel">ကဏ္ဍအားလုံး</span>
+          <span id="itemCount">၁၂ ခု</span>
+        </div>
+
+        <div id="cardsList" class="cards-list"></div>
+      </section>
+
+      <!-- ဆောင်းပါးအသစ် ထည့်သွင်းခြင်းနှင့် GitHub data.json စီမံခန့်ခွဲမှု -->
+      <section id="manageView" class="hidden">
+        <div class="panel-card">
+          <h2>➕ အကြောင်းအရာအသစ် ထည့်သွင်းရန်</h2>
+          <p>ကုဒ် (code) မပြင်ရဘဲ သုတေသနအကျဉ်းချုပ်၊ သတင်း၊ အလုပ်ခေါ်စာ သို့မဟုတ် အခမဲ့လင့်ခ်အသစ်များကို ဤနေရာမှ ထည့်နိုင်ပါသည်။</p>
+          <form id="addArticleForm">
+            <div class="form-group">
+              <label class="form-label" for="newCategory">ကဏ္ဍ</label>
+              <select id="newCategory" class="form-control" required>
+                <option value="resources">အခမဲ့သင်ယူရန် (Resources)</option>
+                <option value="research">သုတေသန</option>
+                <option value="news">နိုင်ငံတကာသတင်း</option>
+                <option value="analysis">သုံးသပ်ချက်</option>
+                <option value="jobs">အလုပ်အကိုင်</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newTitle">ခေါင်းစဉ် *</label>
+              <input id="newTitle" type="text" class="form-control" placeholder="ဥပမာ - Excel အခြေခံ အခမဲ့သင်တန်း" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newSummary">အဓိက အကျဉ်းချုပ် *</label>
+              <textarea id="newSummary" class="form-control" placeholder="မြန်မာလို အတိုချုံး ရှင်းလင်းချက် ရေးထည့်ပါ..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPoints">အဓိက အချက်များ (တစ်ကြောင်းချင်း ရေးပါ)</label>
+              <textarea id="newPoints" class="form-control" placeholder="ပထမအချက်&#10;ဒုတိယအချက်"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newRefSource">ကိုးကားရာ အရင်းအမြစ် (Reference) *</label>
+              <input id="newRefSource" type="text" class="form-control" placeholder="ဥပမာ - GCFGlobal သို့မဟုတ် သတင်းဌာနအမည်" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newRefUrl">မူရင်းလင့်ခ် (https://...)</label>
+              <input id="newRefUrl" type="url" class="form-control" placeholder="https://example.com (မရှိလျှင် အလွတ်ထားနိုင်)" />
+            </div>
+            <button type="submit" class="btn-primary">အက်ပ်ထဲသို့ ထည့်သွင်းမည်</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2>🔄 GitHub Pages / data.json ချိတ်ဆက်မှု</h2>
+          <p>အက်ပ်ထဲက ဆောင်းပါးအားလုံးကို <strong>data.json</strong> ဖိုင်အဖြစ် ဒေါင်းလုဒ်ဆွဲပြီး GitHub (အခမဲ့) ပေါ် တင်ထားနိုင်ပါတယ်။ ပြီးရင် Public URL ကို အောက်မှာထည့်ပြီး နောက်ဆုံးပေါ် အချက်အလက်တွေ ဆွဲယူနိုင်ပါတယ်။</p>
+          <div class="btn-row" style="margin-bottom: 12px;">
+            <button type="button" id="exportJsonBtn" class="btn-secondary">⬇ data.json ထုတ်ယူမည်</button>
+            <label class="btn-secondary" for="importJsonInput">⬆ data.json ထည့်သွင်းမည်</label>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="remoteUrlInput">GitHub Pages data.json URL (https://)</label>
+            <input id="remoteUrlInput" type="url" class="form-control" placeholder="https://username.github.io/my-app/data.json" />
+          </div>
+          <button type="button" id="syncRemoteBtn" class="btn-secondary" style="width:100%;">🔗 URL မှ ဆောင်းပါးအသစ် ရယူမည်</button>
+        </div>
+
+        <div class="panel-card">
+          <h2>📝 သင်ထည့်သွင်းထားသော ဆောင်းပါးများ</h2>
+          <div id="customItemsList"></div>
+        </div>
+      </section>
+
+      <!-- အက်ပ်အကြောင်း စာမျက်နှာ -->
+      <section id="aboutView" class="hidden">
+        <div class="panel-card">
+          <h2>ဤအက်ပ်၏ ရည်ရွယ်ချက်</h2>
+          <p>အသက် ၁၈ နှစ်မှ ၄၀ နှစ်အတွင်း လူငယ်များ ပညာရေး၊ အခမဲ့ ကွန်ပျူတာ/နည်းပညာ သင်ခန်းစာများနှင့် အလုပ်အကိုင် အခွင့်အလမ်းများကို အချိန်တိုအတွင်း မြန်မာဘာသာဖြင့် လွယ်ကူစွာ ဖတ်ရှုနိုင်စေရန် တည်ဆောက်ထားပါသည်။</p>
+        </div>
+
+        <div class="panel-card">
+          <h2>Step 3 မှာ ပါဝင်လာတဲ့ လုပ်ဆောင်ချက်အသစ်များ</h2>
+          <ul class="about-list">
+            <li><strong>+ ထည့်သွင်း (Content Manager):</strong> ကုဒ်မပြင်ရဘဲ အကြောင်းအရာအသစ် ထည့်ခြင်း/ဖျက်ခြင်း</li>
+            <li><strong>GitHub `data.json` Export/Import:</strong> အခမဲ့ GitHub Pages ဖြင့် ဒေတာအပ်ဒိတ် လုပ်နိုင်ရန်</li>
+            <li><strong>Dark Mode (`🌙`) &amp; Font Size (`A-/A+`):</strong> မြန်မာစာ ဖတ်ရအဆင်ပြေစေရန်</li>
+            <li><strong>မျှဝေရန် ကူးယူမှု (`📋`):</strong> Telegram၊ Viber၊ Facebook သို့ လွယ်ကူစွာ မျှဝေရန်</li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <h2>Play Store အထိ တည်ဆောက်မည့် အဆင့်များ</h2>
+          <ul class="about-list">
+            <li><strong>Step 1 (ပြီးစီး):</strong> အခြေခံ Android ပုံစံ ဖုန်းစခရင်နှင့် အကျဉ်းချုပ်ဖတ်စနစ်</li>
+            <li><strong>Step 2 (ပြီးစီး):</strong> အခမဲ့သင်ယူရန် (Resources)၊ Reference လင့်ခ်၊ Search နှင့် Bookmark</li>
+            <li><strong>Step 3 (လက်ရှိ):</strong> အသစ်ထည့်သွင်းဖောင်၊ GitHub `data.json` Export/Import၊ Dark Mode၊ စာလုံးအကြီးအသေးနှင့် ကူးယူမျှဝေစနစ်</li>
+            <li><strong>Step 4 (နောက်ဆုံးအဆင့်):</strong> GitHub Pages + PWABuilder / Capacitor ဖြင့် Android APK / AAB ထုတ်ပြီး Play Store တင်ရန် လမ်းညွှန်</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- အောက်ခြေ လမ်းညွှန်ဘား -->
+    <footer class="bottom-nav">
+      <button type="button" class="nav-btn active" data-view="home">
+        <span class="nav-icon">🏠</span>
+        <span>ပင်မ</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="saved">
+        <span class="nav-icon">🔖</span>
+        <span>သိမ်းဆည်း</span>
+        <span id="savedCountPill" class="saved-count-pill hidden">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="manage">
+        <span class="nav-icon">➕</span>
+        <span>ထည့်သွင်း</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="about">
+        <span class="nav-icon">ℹ️</span>
+        <span>အကြောင်း</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- အကျဉ်းချုပ်နှင့် Reference Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span id="modalBadge" class="badge"></span>
+        <div class="modal-header-actions">
+          <button type="button" id="modalBookmarkBtn" class="bookmark-btn">🔖 သိမ်းမည်</button>
+          <button type="button" id="closeModalIcon" class="modal-close-icon" aria-label="ပိတ်မည်">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <p id="modalMeta" class="modal-meta"></p>
+        <div class="summary-box">
+          <strong>အဓိက အကျဉ်းချုပ်</strong>
+          <span id="modalSummary"></span>
+        </div>
+        <ul id="modalPoints" class="key-points"></ul>
+
+        <div class="ref-box">
+          <div class="ref-box-title">📚 ကိုးကားချက် (Reference)</div>
+          <p id="modalRefSource" class="ref-source-text"></p>
+          <div id="modalRefAction"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="copyShareBtn" class="btn-secondary">📋 မျှဝေရန် ကူးယူ</button>
+        <button type="button" id="closeModalBtn" class="btn-primary" style="flex:1;">ပိတ်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast အသိပေးချက် -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ===== ၁။ အခြေခံ အချက်အလက်များ (Default Articles) =====
+    const DEFAULT_ARTICLES = [
+      {
+        id: 9,
+        category: "resources",
+        title: "Microsoft Office (Word, Excel, PowerPoint) အခမဲ့ သင်ခန်းစာများ — GCFGlobal",
+        date: "အခမဲ့ ရင်းမြစ် • စတင်လေ့လာသူအတွက်",
+        readTime: "အခမဲ့",
+        excerpt: "ဈေးကြီးတဲ့ Office သင်တန်း မတက်နိုင်သူတွေအတွက် Word, Excel, PowerPoint တို့ကို အခြေခံကနေ ပုံနှင့်တကွ အခမဲ့ လေ့လာနိုင်ပါတယ်။",
+        summary: "GCFGlobal သည် အကျိုးအမြတ်မယူသော ပညာရေးအဖွဲ့အစည်းတစ်ခု ဖြစ်ပြီး Microsoft Word, Excel, PowerPoint နှင့် Access အသုံးပြုနည်းများကို အဆင့်ဆင့် ပုံများ၊ ဗီဒီယိုများဖြင့် အခမဲ့ ရှင်းပြပေးထားပါသည်။",
+        points: [
+          "Word စာစီစာရိုက်ခြင်း၊ ဇယားဆွဲခြင်းနှင့် CV ပုံစံ ပြုလုပ်နည်း",
+          "Excel အခြေခံ ဖော်မြူလာများနှင့် စာရင်းဇယား စီမံနည်း",
+          "PowerPoint Presentation ပြင်ဆင်နည်းများ"
+        ],
+        refSource: "GCFGlobal (Non-profit) ၏ တရားဝင် Office သင်ခန်းစာ စာမျက်နှာမှ ကိုးကားဖော်ပြပါသည်။",
+        refLabel: "GCFGlobal Office သင်ခန်းစာ ဖွင့်မည် ↗",
+        refUrl: "https://edu.gcfglobal.org/en/topics/office/"
+      },
+      {
+        id: 10,
+        category: "resources",
+        title: "ကွန်ပျူတာအခြေခံနှင့် အင်တာနက် သုံးနည်း လမ်းညွှန် (လုံးဝ မသုံးတတ်သေးသူများအတွက်)",
+        date: "အခမဲ့ ရင်းမြစ် • အခြေခံအဆင့်",
+        readTime: "အခမဲ့",
+        excerpt: "ကွန်ပျူတာ ဘယ်ကစသုံးရမလဲ မသိသေးသူများအတွက် Keyboard, Mouse, File သိမ်းနည်းနှင့် Email အသုံးပြုနည်းများကို အခမဲ့ လေ့လာနိုင်ပါသည်။",
+        summary: "ပထမဆုံး ကွန်ပျူတာ စတင်အသုံးပြုသူ လူငယ်များအနေဖြင့် သင်တန်းကြေး ကုန်ကျစရာမလိုဘဲ အခြေခံ ဒစ်ဂျစ်တယ် ကျွမ်းကျင်မှု၊ အင်တာနက် လုံခြုံရေးနှင့် Google Docs/Sheets သုံးနည်းများကို လေ့လာနိုင်မည့် နေရာဖြစ်ပါသည်။",
+        points: [
+          "Computer Basics — ဖိုင်များ၊ ဖိုဒါများ စီမံခန့်ခွဲနည်း",
+          "Internet Skills — လုံခြုံစွာ အင်တာနက် ရှာဖွေအသုံးပြုနည်း",
+          "သင်ခန်းစာတစ်ခုချင်းစီ အပြီးတွင် စမ်းသပ်ဖြေဆိုရန် Quiz များ ပါဝင်ပါသည်။"
+        ],
+        refSource: "GCFGlobal ၏ တရားဝင် အခြေခံ ကွန်ပျူတာ သင်ခန်းစာ ဝက်ဘ်ဆိုက်မှ ကိုးကားဖော်ပြပါသည်။",
+        refLabel: "GCFGlobal ပင်မစာမျက်နှာ ဖွင့်မည် ↗",
+        refUrl: "https://edu.gcfglobal.org/en"
+      },
+      {
+        id: 11,
+        category: "resources",
+        title: "အလုပ်ခွင်သုံး ဒစ်ဂျစ်တယ် ကျွမ်းကျင်မှု ဗီဒီယိုသင်ခန်းစာ — Google Applied Digital Skills",
+        date: "အခမဲ့ ရင်းမြစ် • ဗီဒီယိုသင်တန်း",
+        readTime: "အခမဲ့",
+        excerpt: "CV ရေးနည်း၊ စီမံကိန်းအချိန်ဇယား ဆွဲနည်းနှင့် အွန်လိုင်း ပူးပေါင်းဆောင်ရွက်နည်းများကို လက်တွေ့ဗီဒီယိုများဖြင့် အခမဲ့ သင်ယူနိုင်ပါသည်။",
+        summary: "Grow with Google ၏ Applied Digital Skills ပရိုဂရမ်သည် ကျောင်းသားလူငယ်များနှင့် အလုပ်ရှာဖွေနေသူများအတွက် လက်တွေ့လုပ်ငန်းခွင်တွင် အသုံးဝင်သော နည်းပညာကျွမ်းကျင်မှုများကို ဗီဒီယိုသင်ခန်းစာများဖြင့် မျှဝေပေးထားပါသည်။",
+        points: [
+          "ကိုယ်ပိုင်အချိန်နှင့် အဆင်ပြေသလို ကြည့်ရှုလေ့လာနိုင်ခြင်း (Self-paced)",
+          "လုပ်ငန်းခွင်သုံး ဆက်သွယ်ရေးနှင့် အချက်အလက် စီမံခန့်ခွဲမှု လေ့ကျင့်ခန်းများ"
+        ],
+        refSource: "Grow with Google (Applied Digital Skills) တရားဝင် စာမျက်နှာမှ ကိုးကားဖော်ပြပါသည်။",
+        refLabel: "Applied Digital Skills သွားရန် ↗",
+        refUrl: "https://grow.google/applied-digital-skills"
+      },
+      {
+        id: 12,
+        category: "resources",
+        title: "Microsoft ၏ တရားဝင် အခမဲ့ သင်တန်းများ — Microsoft Learn",
+        date: "အခမဲ့ ရင်းမြစ် • အဆင့်အားလုံး",
+        readTime: "အခမဲ့",
+        excerpt: "Microsoft 365၊ နည်းပညာနှင့် အချက်အလက် ခွဲခြမ်းစိတ်ဖြာမှုဆိုင်ရာ တရားဝင် သင်ခန်းစာများကို အခမဲ့ လေ့လာနိုင်ပါသည်။",
+        summary: "အခြေခံမှ အဆင့်မြင့်အထိ မိမိစိတ်ဝင်စားရာ လုပ်ငန်းခွင်ကဏ္ဍ (ဥပမာ - Business User, Data Analyst, Developer) အလိုက် အဆင့်ဆင့် လေ့လာနိုင်သည့် Microsoft ၏ တရားဝင် အခမဲ့ ပလက်ဖောင်း ဖြစ်ပါသည်။",
+        points: [
+          "Microsoft 365 နှင့် အလုပ်ခွင်သုံး ဆော့ဖ်ဝဲများ လေ့လာနိုင်ခြင်း",
+          "မိမိကိုယ်ပိုင် အချိန်ဖြင့် အပိုင်းလိုက် ပြီးမြောက်အောင် ဖတ်ရှုနိုင်ခြင်း"
+        ],
+        refSource: "Microsoft Learn တရားဝင် သင်တန်းလမ်းညွှန် စာမျက်နှာမှ ကိုးကားဖော်ပြပါသည်။",
+        refLabel: "Microsoft Learn ဖွင့်မည် ↗",
+        refUrl: "https://learn.microsoft.com/en-us/training/browse/"
+      },
+      {
+        id: 1,
+        category: "research",
+        title: "တစ်နေ့ မိနစ် ၃၀ စနစ်တကျ လေ့လာခြင်းက မှတ်ဉာဏ်ကို ပိုမိုတိုးတက်စေ",
+        date: "နမူနာ • ၃ မိနစ်ဖတ်",
+        readTime: "၃ မိနစ်",
+        excerpt: "အချိန်ကြာကြီး တစ်ဆက်တည်း ကျက်မှတ်ခြင်းထက် အပိုင်းခွဲ၍ နေ့စဉ် လေ့လာခြင်းက ရေရှည်မှတ်မိမှုကို သိသိသာသာ မြှင့်တင်ပေးနိုင်ပါသည်။",
+        summary: "စာမေးပွဲနီးမှ အချိန်အများကြီး ဖိကျက်ခြင်းထက် တိုတောင်းသော်လည်း ပုံမှန်ဖြစ်သော လေ့လာမှုအချိန်ဇယား (Spaced Repetition) က ဦးနှောက်၏ မှတ်သားနိုင်စွမ်းကို ပိုမိုခိုင်မာစေပါသည်။",
+        points: [
+          "တစ်နေ့ မိနစ် ၂၅–၃၀ ခန့် အာရုံစူးစိုက် လေ့လာပြီး ၅ မိနစ် နားပါ။",
+          "ဖတ်ပြီးသား အကြောင်းအရာကို ၃ ရက်နှင့် ၇ ရက်အကြာတွင် ပြန်နွှေးပါ။",
+          "အလွတ်ဖတ်ရုံသာမက ကိုယ်ပိုင်စကားဖြင့် အကျဉ်းချုပ် ပြန်ရေးကြည့်ပါ။"
+        ],
+        refSource: "နမူနာ ပညာရေး သုတေသန အကျဉ်းချုပ် (Spaced Repetition အယူအဆ)",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: 2,
+        category: "research",
+        title: "အလုပ်အကိုင် စျေးကွက်တွင် လူငယ်များအတွက် အရေးကြီးလာသော ဒစ်ဂျစ်တယ်နှင့် ပြဿနာဖြေရှင်းနိုင်စွမ်း",
+        date: "နမူနာ • ၄ မိနစ်ဖတ်",
+        readTime: "၄ မိနစ်",
+        excerpt: "နည်းပညာ ပြောင်းလဲမှု မြန်ဆန်လာသည်နှင့်အမျှ အခြေခံ ကွန်ပျူတာကျွမ်းကျင်မှုအပြင် ဝေဖန်ပိုင်းခြား တွေးခေါ်နိုင်စွမ်းသည် အဓိကကျလာပါသည်။",
+        summary: "လာမည့်နှစ်များတွင် လူငယ်များအနေဖြင့် ဘွဲ့ဒီဂရီ တစ်ခုတည်းသာမက လက်တွေ့အသုံးချနိုင်သော နည်းပညာကျွမ်းကျင်မှုနှင့် ပေါင်းသင်းဆက်ဆံရေး စွမ်းရည်များကို တွဲဖက်လေ့လာရန် လိုအပ်ပါသည်။",
+        points: [
+          "Spreadsheet၊ အချက်အလက် စီမံခန့်ခွဲမှုနှင့် AI ကိရိယာများကို အခြေခံအသုံးပြုတတ်ခြင်း",
+          "အဖွဲ့လိုက် ပူးပေါင်းဆောင်ရွက်ခြင်းနှင့် အွန်လိုင်းဆက်သွယ်ရေး ကျွမ်းကျင်မှု",
+          "ကိုယ်တိုင် အဆက်မပြတ် သင်ယူနိုင်စွမ်း (Self-learning habit)"
+        ],
+        refSource: "နမူနာ ပညာရေးနှင့် လုပ်ငန်းခွင် သုတေသန အကျဉ်းချုပ်",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: 3,
+        category: "news",
+        title: "အခမဲ့ အွန်လိုင်းသင်တန်းများနှင့် မိုက်ခရိုလက်မှတ်များ (Micro-credentials) တိုးတက်လာ",
+        date: "နမူနာ • ၂ မိနစ်ဖတ်",
+        readTime: "၂ မိနစ်",
+        excerpt: "နိုင်ငံတကာ တက္ကသိုလ်အများအပြားသည် လူငယ်များအတွက် အချိန်တို ကျွမ်းကျင်မှုဆိုင်ရာ လက်မှတ်ရ သင်တန်းများကို အွန်လိုင်းမှ ပိုမိုဖွင့်လှစ်ပေးလာပါသည်။",
+        summary: "အချိန်ပြည့် တက္ကသိုလ် မတက်နိုင်သည့် အလုပ်လုပ်နေသူ လူငယ်များအတွက် အွန်လိုင်းသင်တန်းတိုများသည် ကျွမ်းကျင်မှု အသစ်များကို ကုန်ကျစရိတ်နည်းစွာဖြင့် ရယူနိုင်သော လမ်းကြောင်းတစ်ခု ဖြစ်လာနေပါသည်။",
+        points: [
+          "ဘာသာစကား၊ စီမံကိန်းစီမံခန့်ခွဲမှုနှင့် နည်းပညာဆိုင်ရာ အခမဲ့သင်တန်းများ ပေါများလာခြင်း",
+          "လက်မှတ်ရယူရန်သာမက လက်တွေ့ ပရောဂျက် (Portfolio) ဖန်တီးနိုင်မှုကို ဦးစားပေးခြင်း"
+        ],
+        refSource: "နမူနာ နိုင်ငံတကာ ပညာရေးသတင်း အကျဉ်းချုပ်",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: 4,
+        category: "news",
+        title: "အရှေ့တောင်အာရှ လူငယ်များအကြား အဝေးမှ အလုပ်လုပ်ခြင်း (Remote Work) အခွင့်အလမ်းများ",
+        date: "နမူနာ • ၃ မိနစ်ဖတ်",
+        readTime: "၃ မိနစ်",
+        excerpt: "ဒေသတွင်း ကုမ္ပဏီများနှင့် အဖွဲ့အစည်းများတွင် နေရာဒေသ မကန့်သတ်ဘဲ အွန်လိုင်းမှ တွဲဖက်လုပ်ကိုင်နိုင်သော အလုပ်အမျိုးအစားများ ပိုမိုတွေ့မြင်လာရပါသည်။",
+        summary: "ဘာသာစကား အခြေခံနှင့် တာဝန်ယူမှု ရှိသော လူငယ်များအတွက် အချက်အလက် ထည့်သွင်းခြင်း၊ ဘာသာပြန်ခြင်း၊ ဒီဇိုင်းနှင့် ဖောက်သည်ဝန်ဆောင်မှု ကဏ္ဍများတွင် အဝေးမှ အလုပ်လုပ်နိုင်မည့် အခွင့်အလမ်းများ ရှိနေပါသည်။",
+        points: [
+          "အင်္ဂလိပ်စာ စာရေးသားခြင်းနှင့် အီးမေးလ်ဆက်သွယ်ရေး စွမ်းရည်က အားသာချက် ဖြစ်စေပါသည်။",
+          "အလုပ်ခေါ်စာ လိမ်လည်မှုများမှ ရှောင်ရှားရန် တရားဝင် ဝက်ဘ်ဆိုက်များမှသာ လျှောက်ထားသင့်ပါသည်။"
+        ],
+        refSource: "နမူနာ နိုင်ငံတကာ သတင်း အကျဉ်းချုပ်",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: 5,
+        category: "analysis",
+        title: "အလုပ်အကိုင် စျေးကွက်တွင် AI နည်းပညာက လူငယ်များအတွက် ခြိမ်းခြောက်မှုလား၊ အခွင့်အလမ်းလား?",
+        date: "နမူနာ • ၄ မိနစ်ဖတ်",
+        readTime: "၄ မိနစ်",
+        excerpt: "AI ကြောင့် ထပ်တလဲလဲ လုပ်ရသည့် အလုပ်အချို့ လျော့ကျနိုင်သော်လည်း နည်းပညာကို တွဲဖက်အသုံးချတတ်သူများအတွက် လုပ်ငန်းစွမ်းဆောင်ရည် မြင့်မားစေပါသည်။",
+        summary: "သုံးသပ်ချက်များအရ AI သည် လူသား၏ နေရာကို အပြည့်အဝ အစားထိုးခြင်းထက် AI အသုံးပြုတတ်သူက အသုံးမပြုတတ်သူ၏ အခွင့်အလမ်းကို ကျော်တက်သွားမည့် ပုံစံမျိုး ဖြစ်လာနိုင်ပါသည်။",
+        points: [
+          "အချက်အလက် အကျဉ်းချုပ်ခြင်း၊ စာကြမ်းပြင်ခြင်းနှင့် ဘာသာပြန်ခြင်းတို့တွင် AI ကို အကူအညီ ယူနိုင်သည်။",
+          "AI ပေးသည့် အဖြေများကို အမြဲတမ်း စိစစ်အတည်ပြုနိုင်သော လူသား၏ ဆင်ခြင်တုံတရားက အဓိက ကျပါသည်။"
+        ],
+        refSource: "နမူနာ သတင်းသုံးသပ်ချက်",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: 6,
+        category: "analysis",
+        title: "ဘွဲ့လွန်ပြီးနောက် အလုပ်ရှာမတွေ့သေးခင် အချိန်ကို အကျိုးရှိရှိ အသုံးချနည်း",
+        date: "နမူနာ • ၃ မိနစ်ဖတ်",
+        readTime: "၃ မိနစ်",
+        excerpt: "အလုပ်ရရှိရန် စောင့်ဆိုင်းနေချိန်တွင် စိတ်ဓာတ်မကျဘဲ အတွေ့အကြုံတိုများနှင့် လုပ်အားပေးလုပ်ငန်းများမှတစ်ဆင့် CV ကို ခိုင်မာအောင် ပြင်ဆင်နိုင်ပါသည်။",
+        summary: "အသက် ၁၈ မှ ၃၀ ကြား လူငယ်များအတွက် ပထမဆုံး အလုပ်ရရှိရန် အခက်အခဲရှိတတ်သော်လည်း စနစ်တကျ ပြင်ဆင်ထားသော ကိုယ်ရေးရာဇဝင်နှင့် လက်တွေ့ပြသနိုင်သည့် နမူနာလုပ်ငန်းများက အခွင့်အလမ်းကို မြှင့်တင်ပေးပါသည်။",
+        points: [
+          "ရပ်ရွာအခြေပြု သို့မဟုတ် အွန်လိုင်း လုပ်အားပေးလုပ်ငန်းများတွင် ပါဝင်ကြည့်ပါ။",
+          "မိမိလျှောက်ထားမည့် အလုပ်နှင့် ကိုက်ညီသော CV ပုံစံကို တစ်ခုချင်း ပြန်ပြင်ဆင်ပါ။"
+        ],
+        refSource: "နမူနာ လူငယ်အကြံပြု သုံးသပ်ချက်",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: 7,
+        category: "jobs",
+        title: "နမူနာအခွင့်အလမ်း — ဒေတာနှင့် စီမံကိန်း အကူဝန်ထမ်း (Junior Project Assistant)",
+        date: "နမူနာ • အလုပ်အကိုင်",
+        readTime: "၂ မိနစ်",
+        excerpt: "စာရင်းဇယားနှင့် အစီရင်ခံစာ ပြုစုခြင်းကို စိတ်ဝင်စားသူ အသက် ၁၈–၃၅ အတွင်း လူငယ်များအတွက် နမူနာ အလုပ်ခေါ်စာ ပုံစံဖြစ်ပါသည်။",
+        summary: "ဤကတ်သည် နောင်တွင် တကယ့်အလုပ်ခေါ်စာ အကျဉ်းချုပ်များ ထည့်သွင်းပြသမည့် နမူနာပုံစံ ဖြစ်ပါသည်။ လျှောက်ထားရန် လိုအပ်ချက်များ၊ နောက်ဆုံးရက်နှင့် တရားဝင်လင့်ခ်တို့ကို ရှင်းလင်းစွာ ပြသပေးမည်ဖြစ်သည်။",
+        points: [
+          "လိုအပ်ချက်: Google Sheets/Excel အခြေခံနှင့် မြန်မာစာ ရေးသားနိုင်စွမ်း",
+          "တည်နေရာ: အွန်လိုင်း သို့မဟုတ် မြို့နယ်အလိုက် (နမူနာ)",
+          "+ ထည့်သွင်း တက်ဘ်မှ တကယ့် အလုပ်ခေါ်စာလင့်ခ်များဖြင့် အစားထိုးနိုင်ပါသည်။"
+        ],
+        refSource: "နမူနာ အလုပ်အကိုင် အကျဉ်းချုပ်",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: 8,
+        category: "jobs",
+        title: "နမူနာအခွင့်အလမ်း — အင်္ဂလိပ်စာနှင့် ဒစ်ဂျစ်တယ် ကျွမ်းကျင်မှု အခမဲ့သင်တန်း",
+        date: "နမူနာ • ပညာသင်ဆု/သင်တန်း",
+        readTime: "၂ မိနစ်",
+        excerpt: "အသက် ၁၈–၄၀ အတွင်း လူငယ်များ လျှောက်ထားနိုင်သည့် အွန်လိုင်း ကျွမ်းကျင်မှု သင်တန်းဆိုင်ရာ နမူနာ အချက်အလက် ဖြစ်ပါသည်။",
+        summary: "တကယ့် ပညာသင်ဆုနှင့် သင်တန်းခေါ်စာများ ရောက်ရှိလာသည့်အခါ အသက်ကန့်သတ်ချက်၊ လျှောက်ထားရန် စာရွက်စာတမ်းနှင့် နောက်ဆုံးရက်တို့ကို တစ်နေရာတည်းတွင် အမြန်ဆုံး ကြည့်ရှုနိုင်ရန် ဖော်ပြပေးပါမည်။",
+        points: [
+          "အကျိုးခံစားခွင့်: သင်တန်းကြေး အခမဲ့ + ပြီးဆုံးကြောင်း လက်မှတ် (နမူနာ)",
+          "လိုအပ်ချက်: အင်တာနက်ချိတ်ဆက်မှု ရှိသော ဖုန်း သို့မဟုတ် ကွန်ပျူတာ"
+        ],
+        refSource: "နမူနာ သင်တန်းနှင့် ပညာသင်ဆု အကျဉ်းချုပ်",
+        refLabel: "",
+        refUrl: ""
+      }
+    ];
+
+    const CATEGORY_META = {
+      all:       { label: "ကဏ္ဍအားလုံး",       badgeClass: "" },
+      resources: { label: "အခမဲ့သင်ယူရန်",    badgeClass: "badge-resources" },
+      research:  { label: "သုတေသန",          badgeClass: "badge-research" },
+      news:      { label: "နိုင်ငံတကာသတင်း", badgeClass: "badge-news" },
+      analysis:  { label: "သုံးသပ်ချက်",       badgeClass: "badge-analysis" },
+      jobs:      { label: "အလုပ်အကိုင်",       badgeClass: "badge-jobs" }
+    };
+
+    const KEYS = {
+      saved: "youth_edu_hub_saved_ids",
+      custom: "youth_edu_hub_custom_articles",
+      theme: "youth_edu_hub_dark_mode",
+      fontSize: "youth_edu_hub_font_size",
+      cachedRemote: "youth_edu_hub_cached_remote",
+      lastSync: "youth_edu_hub_last_sync"
+    };
+
+    // ===== ၂။ Safe localStorage helpers =====
+    function readStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // sandbox/private mode fallback
+      }
+    }
+
+    let savedIds = readStorage(KEYS.saved, []);
+    if (!Array.isArray(savedIds)) savedIds = [];
+
+    let customArticles = readStorage(KEYS.custom, []);
+    if (!Array.isArray(customArticles)) customArticles = [];
+
+    let remoteArticles = readStorage(KEYS.cachedRemote, []);
+    if (!Array.isArray(remoteArticles)) remoteArticles = [];
+
+    let lastSyncTime = readStorage(KEYS.lastSync, "");
+
+    let isDark = Boolean(readStorage(KEYS.theme, false));
+    let fontSize = Number(readStorage(KEYS.fontSize, 15)) || 15;
+
+    let currentView = "home";
+    let currentCategory = "all";
+    let searchQuery = "";
+    let activeArticleId = null;
+
+    function normalizeArticle(raw) {
+      if (!raw || !raw.title || !raw.summary) return null;
+      const cat = CATEGORY_META[raw.category] && raw.category !== "all" ? raw.category : "resources";
+      return {
+        id: raw.id !== undefined ? Number(raw.id) || String(raw.id) : Date.now() + Math.floor(Math.random() * 10000),
+        category: cat,
+        title: String(raw.title),
+        date: String(raw.date || "အပ်ဒိတ်"),
+        readTime: String(raw.readTime || (cat === "resources" ? "အခမဲ့" : "အကျဉ်း")),
+        excerpt: String(raw.excerpt || raw.summary),
+        summary: String(raw.summary),
+        points: Array.isArray(raw.points) ? raw.points.map(String) : [String(raw.summary)],
+        refSource: String(raw.refSource || "GitHub Pages data.json"),
+        refLabel: String(raw.refLabel || "မူရင်းလင့်ခ် ဖွင့်ဖတ်မည် ↗"),
+        refUrl: safeUrl(raw.refUrl || ""),
+        isCustom: Boolean(raw.isCustom)
+      };
+    }
+
+    function getAllArticles() {
+      const merged = [];
+      const seen = new Set();
+      [...customArticles, ...remoteArticles, ...DEFAULT_ARTICLES].forEach((item) => {
+        if (!item) return;
+        const key = String(item.id);
+        if (seen.has(key)) return;
+        seen.add(key);
+        merged.push(item);
+      });
+      return merged;
+    }
+
+    function safeUrl(url) {
+      if (!url || typeof url !== "string") return "";
+      const trimmed = url.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ===== ၃။ DOM Elements =====
+    const cardsList = document.getElementById("cardsList");
+    const sectionLabel = document.getElementById("sectionLabel");
+    const itemCount = document.getElementById("itemCount");
+    const categoryBar = document.getElementById("categoryBar");
+    const searchWrap = document.getElementById("searchWrap");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const noticeBanner = document.getElementById("noticeBanner");
+    const feedView = document.getElementById("feedView");
+    const manageView = document.getElementById("manageView");
+    const aboutView = document.getElementById("aboutView");
+    const savedCountPill = document.getElementById("savedCountPill");
+    const customItemsList = document.getElementById("customItemsList");
+    const themeBtn = document.getElementById("themeBtn");
+    const toastEl = document.getElementById("toast");
+
+    const detailModal = document.getElementById("detailModal");
+    const modalBadge = document.getElementById("modalBadge");
+    const modalBookmarkBtn = document.getElementById("modalBookmarkBtn");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalSummary = document.getElementById("modalSummary");
+    const modalPoints = document.getElementById("modalPoints");
+    const modalRefSource = document.getElementById("modalRefSource");
+    const modalRefAction = document.getElementById("modalRefAction");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    // ===== ၄။ Theme နှင့် Font Size =====
+    function applyPreferences() {
+      document.body.classList.toggle("dark", isDark);
+      themeBtn.textContent = isDark ? "☀️" : "🌙";
+      const clamped = Math.min(20, Math.max(13, fontSize));
+      fontSize = clamped;
+      document.documentElement.style.setProperty("--reader-font-size", clamped + "px");
+    }
+
+    themeBtn.addEventListener("click", () => {
+      isDark = !isDark;
+      writeStorage(KEYS.theme, isDark);
+      applyPreferences();
+    });
+
+    document.getElementById("fontDownBtn").addEventListener("click", () => {
+      fontSize = Math.max(13, fontSize - 1);
+      writeStorage(KEYS.fontSize, fontSize);
+      applyPreferences();
+      showToast("စာလုံးအရွယ်အစား: " + fontSize + "px");
+    });
+
+    document.getElementById("fontUpBtn").addEventListener("click", () => {
+      fontSize = Math.min(20, fontSize + 1);
+      writeStorage(KEYS.fontSize, fontSize);
+      applyPreferences();
+      showToast("စာလုံးအရွယ်အစား: " + fontSize + "px");
+    });
+
+    // ===== ၅။ Bookmark လုပ်ဆောင်ချက် =====
+    function isSaved(id) {
+      return savedIds.includes(id);
+    }
+
+    function updateSavedBadge() {
+      if (savedIds.length > 0) {
+        savedCountPill.textContent = String(savedIds.length);
+        savedCountPill.classList.remove("hidden");
+      } else {
+        savedCountPill.classList.add("hidden");
+      }
+    }
+
+    function updateModalBookmarkBtn(id) {
+      const saved = isSaved(id);
+      modalBookmarkBtn.classList.toggle("saved", saved);
+      modalBookmarkBtn.textContent = saved ? "★ သိမ်းပြီး" : "🔖 သိမ်းမည်";
+    }
+
+    function toggleSave(id) {
+      if (isSaved(id)) {
+        savedIds = savedIds.filter((itemId) => itemId !== id);
+        showToast("သိမ်းဆည်းမှုမှ ဖယ်ရှားပြီးပါပြီ");
+      } else {
+        savedIds = [...savedIds, id];
+        showToast("သိမ်းဆည်းမှုထဲ ထည့်ပြီးပါပြီ");
+      }
+      writeStorage(KEYS.saved, savedIds);
+      updateSavedBadge();
+      renderArticles();
+      if (activeArticleId === id) {
+        updateModalBookmarkBtn(id);
+      }
+    }
+
+    // ===== ၆။ ဆောင်းပါးကတ်များ ပြသခြင်း =====
+    function renderArticles() {
+      const all = getAllArticles();
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = all.filter((item) => {
+        if (currentView === "saved" && !isSaved(item.id)) return false;
+        if (currentView === "home" && currentCategory !== "all" && item.category !== currentCategory) return false;
+        if (!q) return true;
+
+        const haystack = [
+          item.title,
+          item.excerpt,
+          item.summary,
+          item.refSource,
+          CATEGORY_META[item.category]?.label || "",
+          ...(item.points || [])
+        ].join(" ").toLowerCase();
+
+        return haystack.includes(q);
+      });
+
+      if (currentView === "saved") {
+        sectionLabel.textContent = "သိမ်းဆည်းထားသော ဆောင်းပါးများ";
+        noticeBanner.classList.add("hidden");
+      } else {
+        sectionLabel.textContent = q
+          ? `"${searchQuery.trim()}" ရှာဖွေမှု ရလဒ်`
+          : CATEGORY_META[currentCategory].label;
+        noticeBanner.classList.remove("hidden");
+      }
+
+      itemCount.textContent = filtered.length + " ခု";
+
+      if (filtered.length === 0) {
+        cardsList.innerHTML = currentView === "saved"
+          ? `<div class="empty-state">သိမ်းဆည်းထားသည့် အကြောင်းအရာ မရှိသေးပါ။<br/>ကတ်ပေါ်ရှိ <strong>🔖 သိမ်း</strong> ခလုတ်ကို နှိပ်ပြီး ဤနေရာတွင် ပြန်ဖတ်နိုင်ပါသည်။</div>`
+          : `<div class="empty-state">ရှာဖွေမှုနှင့် ကိုက်ညီသော အကြောင်းအရာ မတွေ့ပါ။</div>`;
+        return;
+      }
+
+      cardsList.innerHTML = filtered.map((item) => {
+        const meta = CATEGORY_META[item.category] || CATEGORY_META.research;
+        const saved = isSaved(item.id);
+        const refIndicator = safeUrl(item.refUrl) ? "🔗 လင့်ခ်ပါဝင်" : "📄 ကိုးကားချက်ပါ";
+        const customBadge = item.isCustom ? `<span class="custom-tag">အသစ်</span>` : "";
+        return `
+          <div class="card" role="button" tabindex="0" data-id="${item.id}">
+            <div class="card-top">
+              <div>
+                <span class="badge ${meta.badgeClass}">${meta.label}</span>
+                ${customBadge}
+              </div>
+              <div class="card-top-right">
+                <span class="card-date">${escapeHtml(item.readTime)}</span>
+                <button type="button" class="bookmark-btn ${saved ? "saved" : ""}" data-save-id="${item.id}">
+                  ${saved ? "★ သိမ်းပြီး" : "🔖 သိမ်း"}
+                </button>
+              </div>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <p class="card-excerpt">${escapeHtml(item.excerpt || item.summary)}</p>
+            <div class="card-footer">
+              <span class="ref-tag">${refIndicator}</span>
+              <span class="read-link">အကျဉ်းချုပ် ဖတ်မည် →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCustomItemsList() {
+      if (customArticles.length === 0) {
+        customItemsList.innerHTML = `<p style="margin:0; font-size:13px;">သင်ကိုယ်တိုင် ထည့်သွင်းထားသည့် ဆောင်းပါး မရှိသေးပါ။ အထက်ပါ ဖောင်မှ စတင်ထည့်သွင်းနိုင်ပါသည်။</p>`;
+        return;
+      }
+      customItemsList.innerHTML = customArticles.map((item) => `
+        <div class="custom-item-row">
+          <div style="min-width:0; flex:1;">
+            <strong style="display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.title)}</strong>
+            <span style="font-size:11.5px; color:var(--text-muted);">${CATEGORY_META[item.category]?.label || item.category}</span>
+          </div>
+          <button type="button" class="btn-danger-sm" data-delete-id="${item.id}">ဖျက်မည်</button>
+        </div>
+      `).join("");
+    }
+
+    // ===== ၇။ Modal ဖွင့်ခြင်း / ကူးယူမျှဝေခြင်း =====
+    function openModal(articleId) {
+      const item = getAllArticles().find((a) => a.id === articleId);
+      if (!item) return;
+
+      activeArticleId = articleId;
+      const meta = CATEGORY_META[item.category] || CATEGORY_META.research;
+      modalBadge.textContent = meta.label;
+      modalBadge.className = "badge " + meta.badgeClass;
+      updateModalBookmarkBtn(articleId);
+      modalTitle.textContent = item.title;
+      modalMeta.textContent = item.date || "အသစ်ထည့်သွင်းမှု";
+      modalSummary.textContent = item.summary;
+      modalPoints.innerHTML = (item.points || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("");
+      modalRefSource.textContent = item.refSource || "ကိုးကားချက် မဖော်ပြထားပါ";
+
+      const url = safeUrl(item.refUrl);
+      if (url) {
+        modalRefAction.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="ref-link-btn">${escapeHtml(item.refLabel || "မူရင်းလင့်ခ် ဖွင့်ဖတ်မည် ↗")}</a>`;
+      } else {
+        modalRefAction.innerHTML = `<div class="ref-sample-note">ဤအကြောင်းအရာတွင် ပြင်ပလင့်ခ် မထည့်သွင်းထားသေးပါ။</div>`;
+      }
+
+      detailModal.classList.add("open");
+    }
+
+    function closeModal() {
+      detailModal.classList.remove("open");
+      activeArticleId = null;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("မျှဝေရန် စာသား ကူးယူပြီးပါပြီ!"),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("မျှဝေရန် စာသား ကူးယူပြီးပါပြီ!");
+      } catch (e) {
+        showToast("ကူးယူ၍ မရနိုင်ပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById("copyShareBtn").addEventListener("click", () => {
+      const item = getAllArticles().find((a) => a.id === activeArticleId);
+      if (!item) return;
+      const lines = [
+        item.title,
+        "",
+        "အကျဉ်းချုပ်: " + item.summary,
+        ...(item.points || []).map((p) => "• " + p),
+        "",
+        "ကိုးကားချက်: " + (item.refSource || "-"),
+        safeUrl(item.refUrl) ? "လင့်ခ်: " + safeUrl(item.refUrl) : ""
+      ].filter((line, idx, arr) => line !== "" || arr[idx - 1] !== "");
+      copyTextToClipboard(lines.join("\n"));
+    });
+
+    // ===== ၈။ ဆောင်းပါးအသစ် ထည့်သွင်းခြင်း & GitHub data.json =====
+    document.getElementById("addArticleForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const category = document.getElementById("newCategory").value;
+      const title = document.getElementById("newTitle").value.trim();
+      const summary = document.getElementById("newSummary").value.trim();
+      const rawPoints = document.getElementById("newPoints").value;
+      const refSource = document.getElementById("newRefSource").value.trim();
+      const refUrl = safeUrl(document.getElementById("newRefUrl").value);
+
+      if (!title || !summary || !refSource) {
+        showToast("လိုအပ်သော အကွက်များကို ဖြည့်စွက်ပါ");
+        return;
+      }
+
+      const points = rawPoints
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const newItem = {
+        id: Date.now(),
+        category,
+        title,
+        date: "အသစ်ထည့်သွင်းမှု",
+        readTime: category === "resources" ? "အခမဲ့" : "အကျဉ်း",
+        excerpt: summary,
+        summary,
+        points: points.length ? points : [summary],
+        refSource,
+        refLabel: refUrl ? "မူရင်းလင့်ခ် ဖွင့်ဖတ်မည် ↗" : "",
+        refUrl,
+        isCustom: true
+      };
+
+      customArticles = [newItem, ...customArticles];
+      writeStorage(KEYS.custom, customArticles);
+      e.target.reset();
+      renderCustomItemsList();
+      renderArticles();
+      showToast("ဆောင်းပါးအသစ် ထည့်သွင်းပြီးပါပြီ!");
+    });
+
+    customItemsList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-delete-id]");
+      if (!btn) return;
+      const delId = Number(btn.dataset.deleteId);
+      customArticles = customArticles.filter((item) => item.id !== delId);
+      savedIds = savedIds.filter((id) => id !== delId);
+      writeStorage(KEYS.custom, customArticles);
+      writeStorage(KEYS.saved, savedIds);
+      updateSavedBadge();
+      renderCustomItemsList();
+      renderArticles();
+      showToast("ဖျက်ပြီးပါပြီ");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const jsonText = JSON.stringify(getAllArticles(), null, 2);
+      const blob = new Blob([jsonText], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("data.json ဖိုင်ကို ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ");
+    });
+
+    function mergeImportedArticles(list) {
+      if (!Array.isArray(list)) {
+        showToast("JSON ပုံစံ မမှန်ကန်ပါ");
+        return;
+      }
+      const existingIds = new Set(getAllArticles().map((a) => a.id));
+      let addedCount = 0;
+      list.forEach((raw) => {
+        if (!raw || !raw.title || !raw.summary) return;
+        const id = raw.id && !existingIds.has(raw.id) ? raw.id : Date.now() + Math.floor(Math.random() * 10000);
+        if (existingIds.has(id)) return;
+        existingIds.add(id);
+        customArticles.unshift({
+          id,
+          category: CATEGORY_META[raw.category] && raw.category !== "all" ? raw.category : "resources",
+          title: String(raw.title),
+          date: String(raw.date || "Imported"),
+          readTime: String(raw.readTime || "အကျဉ်း"),
+          excerpt: String(raw.excerpt || raw.summary),
+          summary: String(raw.summary),
+          points: Array.isArray(raw.points) ? raw.points.map(String) : [String(raw.summary)],
+          refSource: String(raw.refSource || "Imported JSON"),
+          refLabel: String(raw.refLabel || "မူရင်းလင့်ခ် ဖွင့်ဖတ်မည် ↗"),
+          refUrl: safeUrl(raw.refUrl || ""),
+          isCustom: true
+        });
+        addedCount += 1;
+      });
+      writeStorage(KEYS.custom, customArticles);
+      renderCustomItemsList();
+      renderArticles();
+      showToast(addedCount > 0 ? `ဆောင်းပါးအသစ် ${addedCount} ခု ထည့်သွင်းပြီးပါပြီ` : "အသစ်မတွေ့ပါ");
+    }
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          mergeImportedArticles(parsed);
+        } catch (err) {
+          showToast("JSON ဖိုင် ဖတ်၍ မရပါ");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("syncRemoteBtn").addEventListener("click", async () => {
+      const url = safeUrl(document.getElementById("remoteUrlInput").value);
+      if (!url) {
+        showToast("မှန်ကန်သော https:// URL ထည့်ပါ");
+        return;
+      }
+      showToast("ရယူနေပါသည်...");
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        mergeImportedArticles(data);
+      } catch (err) {
+        showToast("URL မှ ဆွဲယူ၍ မရပါ (Public HTTPS JSON ဖြစ်ရပါမည်)");
+      }
+    });
+
+    // ===== ၉။ Navigation & Event Listeners =====
+    categoryBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      currentCategory = btn.dataset.category;
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderArticles();
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      searchClear.classList.toggle("show", searchQuery.length > 0);
+      renderArticles();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      searchClear.classList.remove("show");
+      renderArticles();
+      searchInput.focus();
+    });
+
+    cardsList.addEventListener("click", (e) => {
+      const saveBtn = e.target.closest("[data-save-id]");
+      if (saveBtn) {
+        e.stopPropagation();
+        toggleSave(Number(saveBtn.dataset.saveId));
+        return;
+      }
+      const card = e.target.closest(".card");
+      if (!card) return;
+      openModal(Number(card.dataset.id));
+    });
+
+    cardsList.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest(".card");
+        if (!card || e.target.closest("[data-save-id]")) return;
+        e.preventDefault();
+        openModal(Number(card.dataset.id));
+      }
+    });
+
+    modalBookmarkBtn.addEventListener("click", () => {
+      if (activeArticleId !== null) toggleSave(activeArticleId);
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentView = btn.dataset.view;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        feedView.classList.add("hidden");
+        manageView.classList.add("hidden");
+        aboutView.classList.add("hidden");
+        categoryBar.classList.add("hidden");
+        searchWrap.classList.add("hidden");
+
+        if (currentView === "home") {
+          feedView.classList.remove("hidden");
+          categoryBar.classList.remove("hidden");
+          searchWrap.classList.remove("hidden");
+          renderArticles();
+        } else if (currentView === "saved") {
+          feedView.classList.remove("hidden");
+          searchWrap.classList.remove("hidden");
+          renderArticles();
+        } else if (currentView === "manage") {
+          manageView.classList.remove("hidden");
+          renderCustomItemsList();
+        } else {
+          aboutView.classList.remove("hidden");
+        }
+      });
+    });
+
+    document.getElementById("closeModalIcon").addEventListener("click", closeModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+
+
+    // ===== ၁၀။ အက်ပ်ဖွင့်တိုင်း ./data.json အလိုအလျောက် ဆွဲယူခြင်း (Offline Cache ပါဝင်) =====
+    const syncStatusText = document.getElementById("syncStatusText");
+    const refreshFeedBtn = document.getElementById("refreshFeedBtn");
+
+    function formatTimeLabel(isoStr) {
+      if (!isoStr) return "";
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      } catch (e) {
+        return "";
+      }
+    }
+
+    async function autoSyncDataJson(isManual = false) {
+      if (refreshFeedBtn) refreshFeedBtn.disabled = true;
+      if (syncStatusText) {
+        syncStatusText.textContent = isManual
+          ? "အွန်လိုင်းမှ အချက်အလက်အသစ် စစ်ဆေးနေပါသည်..."
+          : "နောက်ဆုံးရ ဆောင်းပါးများ စစ်ဆေးနေပါသည်...";
+      }
+
+      try {
+        const cacheBust = "./data.json?t=" + Date.now();
+        const res = await fetch(cacheBust, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rawList = await res.json();
+        if (!Array.isArray(rawList)) throw new Error("Invalid JSON array");
+
+        const cleaned = rawList.map(normalizeArticle).filter(Boolean);
+        remoteArticles = cleaned;
+        lastSyncTime = new Date().toISOString();
+        writeStorage(KEYS.cachedRemote, remoteArticles);
+        writeStorage(KEYS.lastSync, lastSyncTime);
+
+        renderArticles();
+        if (syncStatusText) {
+          syncStatusText.textContent = `✓ အွန်လိုင်းချိတ်ဆက်ပြီး (${cleaned.length} ခု • ${formatTimeLabel(lastSyncTime)})`;
+        }
+        if (isManual) showToast("နောက်ဆုံးရ ဆောင်းပါးများ အပ်ဒိတ်လုပ်ပြီးပါပြီ");
+      } catch (err) {
+        if (syncStatusText) {
+          if (remoteArticles.length > 0 && lastSyncTime) {
+            syncStatusText.textContent = `⚡ အော့ဖ်လိုင်း — စက်ထဲသိမ်းထားသော ဒေတာ (${formatTimeLabel(lastSyncTime)})`;
+          } else {
+            syncStatusText.textContent = "⚡ အော့ဖ်လိုင်း — စက်ထဲရှိ အခြေခံဒေတာကို ပြသနေပါသည်";
+          }
+        }
+        if (isManual) showToast("အင်တာနက်မရှိပါ — စက်ထဲရှိ ဒေတာကိုသာ ပြသနေပါသည်");
+      } finally {
+        if (refreshFeedBtn) refreshFeedBtn.disabled = false;
+      }
+    }
+
+    if (refreshFeedBtn) {
+      refreshFeedBtn.addEventListener("click", () => autoSyncDataJson(true));
+    }
+
+    // စဖွင့်ချိန်တွင် အလုပ်လုပ်စေခြင်း
+    applyPreferences();
+    updateSavedBadge();
+    renderArticles();
+    renderCustomItemsList();
+    autoSyncDataJson(false);
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
